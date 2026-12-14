@@ -135,3 +135,41 @@ footer p {
     padding-inline: 0.6rem;
   }
 }
+.pizza-menu {
+  padding-block: 3rem;
+}
+
+.pizza-list {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pizza-list li {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.pizza-list h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.pizza-list p {
+  margin: 0.5rem 0 0;
+}
+
+.pizza-price {
+  color: var(--wine);
+  font-weight: 700;
+}
+
+@media (min-width: 42rem) {
+  .pizza-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
