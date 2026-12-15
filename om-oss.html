@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Om oss – Pizzeria Basilico</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">Pizzeria Basilico</a>
+
+    <nav class="main-nav" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="index.html" >Start</a></li>
+        <li><a href="meny.html" aria-current="page">Meny</a></li>
+        <li><a href="nyheter.html">Nyheter</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li><a href="ai-anvandning.html">AI-användning</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<main class="about-page">
+  <h1>Om oss</h1>
+  <p class="about-description">
+    Basilico är en liten pizzeria med inspiration från det italienska köket.
+    Vi förbereder degen dagen innan och bakar varje pizza i vedugn när du beställer.
+    Hos oss kan du äta på plats eller ta med pizzan hem.
+  </p>
+
+  <div class="about-layout">
+    <section>
+      <h2>Vi på Basilico</h2>
+
+      <article class="team-member">
+        <h3>Marco Rossi</h3>
+        <p>Marco är pizzabagare och ansvarar för degen, vedugnen och nya pizzor på menyn.</p>
+      </article>
+
+      <article class="team-member">
+        <h3>Sofia Lind</h3>
+        <p>Sofia tar emot våra gäster och hjälper till med frågor om menyn och allergier.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Kontakta oss</h2>
+
+    <form class="contact-form" aria-describedby="form-note">
+  <p>Har du en fråga om menyn eller ett besök hos oss?</p>
+
+  <label for="contact-name">Namn</label>
+     
+        <input id="contact-name" name="name" type="text" autocomplete="name" required>
+
+        <label for="contact-email">E-post</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required>
+
+        <label for="contact-message">Meddelande</label>
+        <textarea id="contact-message" name="message" rows="5" required></textarea>
+
+        <button type="submit" disabled>Skicka meddelande</button>
+        <p id="form-note">Formuläret är en prototyp. Meddelanden kan skickas i nästa version.</p>
+      </form>
+    </section>
+  </div>
+</main>
+
+  <footer>
+    <p>Pizzeria Basilico</p>
+  </footer>
+</body>
+</html>

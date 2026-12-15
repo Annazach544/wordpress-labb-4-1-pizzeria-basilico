@@ -314,3 +314,93 @@ footer p {
 .home-main .intro {
   flex: 1;
 }
+/* Om oss och kontaktformulär */
+.about-page {
+  padding-block: 3rem;
+}
+
+.about-description {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.about-layout {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.about-layout h2 {
+  margin-top: 0;
+}
+
+.team-member,
+.contact-form {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.team-member + .team-member {
+  margin-top: 1rem;
+}
+
+.team-member h3,
+.team-member p {
+  margin: 0;
+}
+
+.team-member p {
+  margin-top: 0.5rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.contact-form label {
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.7rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form button {
+  justify-self: start;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--wine);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 650;
+}
+
+.contact-form button:disabled {
+  opacity: 0.8;
+}
+
+.contact-form p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 48rem) {
+  .about-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
