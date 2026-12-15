@@ -22,6 +22,7 @@ body {
   font: 1rem/1.6 system-ui, sans-serif;
 }
 
+/* Sidhuvud och huvudmeny */
 header {
   display: flex;
   flex-wrap: wrap;
@@ -69,6 +70,12 @@ header {
   color: var(--wine);
 }
 
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Gemensamt sidinnehåll */
 main {
   flex: 1;
   width: 100%;
@@ -77,15 +84,16 @@ main {
   padding-inline: var(--gutter);
 }
 
-.intro {
-  padding-block: clamp(3rem, 9vw, 7rem);
-}
-
 h1 {
   margin: 0 0 1.25rem;
   font-size: clamp(2.4rem, 6vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.045em;
+}
+
+/* Startsida */
+.intro {
+  padding-block: clamp(2rem, 5vh, 3.5rem);
 }
 
 .intro p {
@@ -109,34 +117,30 @@ h1 {
   background: var(--wine-light);
 }
 
-a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+/* Bild och innehåll på Start och Meny */
+.split-layout {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-footer {
-  padding: 1.25rem var(--gutter);
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.9rem;
+.split-photo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(52vh, 26rem);
+  justify-self: center;
+  border-radius: 0.75rem;
 }
 
-footer p {
-  margin: 0;
-}
-
-@media (max-width: 40rem) {
-  header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .main-nav a {
-    padding-inline: 0.6rem;
-  }
-}
+/* Pizzameny */
 .pizza-menu {
   padding-block: 3rem;
+}
+
+.pizza-menu .split-layout {
+  align-items: start;
 }
 
 .pizza-list {
@@ -145,6 +149,10 @@ footer p {
   margin: 2rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+.pizza-menu .split-layout .pizza-list {
+  margin-top: 0;
 }
 
 .pizza-list li {
@@ -168,8 +176,141 @@ footer p {
   font-weight: 700;
 }
 
+/* Nyhetssida */
+.news-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.news-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.news-list h2 {
+  margin-bottom: 0.25rem;
+}
+
+.news-list p {
+  max-width: 55ch;
+  margin-top: 0;
+}
+
+/* Sidfot */
+footer {
+  padding: 1.25rem var(--gutter);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Anpassning till olika skärmstorlekar */
+@media (max-width: 40rem) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .main-nav a {
+    padding-inline: 0.6rem;
+  }
+}
+
 @media (min-width: 42rem) {
   .pizza-list {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@media (min-width: 48rem) {
+  .split-layout,
+  .news-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Startsida med stor bild */
+.home-main {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.home-main .intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: clamp(24rem, 72vh, 42rem);
+  padding: clamp(2rem, 7vw, 6rem) var(--gutter);
+  background: #271f20;
+  color: var(--cream);
+}
+
+.home-main .intro::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgb(26 11 15 / 86%),
+    rgb(26 11 15 / 60%) 48%,
+    rgb(26 11 15 / 15%)
+  );
+  content: "";
+}
+
+.home-main .intro > div {
+  max-width: 39rem;
+}
+
+.home-main .intro .split-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 70%;
+}
+
+.home-main .intro p {
+  color: inherit;
+}
+
+/* Större bild bredvid pizzamenyn */
+.pizza-menu .split-photo {
+  width: min(100%, 28rem);
+  height: clamp(16rem, 42vh, 24rem);
+  max-height: none;
+  object-fit: cover;
+  object-position: center 65%;
+}
+
+@media (max-width: 40rem) {
+  .home-main .intro::before {
+    background: rgb(26 11 15 / 68%);
+  }
+
+  .home-main .intro h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+.home-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-main .intro {
+  flex: 1;
 }
